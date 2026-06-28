@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: kiway-postgres
+    environment:
+      POSTGRES_DB: kiway
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432" #Поменяли проброс порта с 5432 на 5433 для отображения базы данных в докере отображалась в плагине
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - kiway-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kiway-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: remote   # используем профиль remote
+      # Можно дополнительно переопределить любые параметры через переменные:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/kiway
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+    depends_on:
+      - postgres
+    networks:
+      - kiway-network
+
+volumes:
+  postgres_data:
+
+networks:
+  kiway-network:

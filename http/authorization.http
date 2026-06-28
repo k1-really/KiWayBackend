@@ -1,0 +1,9 @@
+### Регистрация нового пользователя (успешный случай)
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "test2@example.com",
+  "password": "123456",
+  "passwordConfirm": "123456"
+}
