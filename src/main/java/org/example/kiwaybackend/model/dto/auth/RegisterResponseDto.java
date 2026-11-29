@@ -1,4 +1,4 @@
-package org.example.kiwaybackend.dto.auth;
+package org.example.kiwaybackend.model.dto.auth;
 
 import lombok.Data;
 

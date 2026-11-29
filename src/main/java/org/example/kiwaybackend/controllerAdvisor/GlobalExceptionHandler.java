@@ -1,6 +1,8 @@
 package org.example.kiwaybackend.controllerAdvisor;
 
 import org.example.kiwaybackend.exception.ErrorResponse;
+import org.example.kiwaybackend.exception.auth.InvalidCredentialsException;
+import org.example.kiwaybackend.exception.auth.InvalidEmailException;
 import org.example.kiwaybackend.exception.user.UserAlreadyExistsException;
 import org.example.kiwaybackend.exception.ValidationErrorResponse;
 import org.example.kiwaybackend.exception.auth.PasswordsDoNotMatchException;
@@ -64,5 +66,16 @@ public class GlobalExceptionHandler {
                 LocalDateTime.now()
         );
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<ErrorResponse> handleGenericException(InvalidCredentialsException ex) {
+        ErrorResponse error = new ErrorResponse(
+                "VALIDATION_ERROR",
+                "Invalid credentials",
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity.badRequest().body(error);
     }
 }

@@ -1,4 +1,4 @@
-package org.example.kiwaybackend.model;
+package org.example.kiwaybackend.model.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;

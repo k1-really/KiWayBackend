@@ -1,15 +1,14 @@
-version: '3.8'
 
 services:
   postgres:
     image: postgres:15
     container_name: kiway-postgres
     environment:
-      POSTGRES_DB: kiway
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in the local environment}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in the local environment}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the local environment}
     ports:
-      - "5433:5432" #Поменяли проброс порта с 5432 на 5433 для отображения базы данных в докере отображалась в плагине
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
@@ -23,11 +22,13 @@ services:
     ports:
       - "8080:8080"
     environment:
-      SPRING_PROFILES_ACTIVE: remote   # используем профиль remote
-      # Можно дополнительно переопределить любые параметры через переменные:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/kiway
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_PROFILES_ACTIVE: remote
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:?Set POSTGRES_DB in the local environment}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:?Set POSTGRES_USER in the local environment}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the local environment}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the local environment}
+      KIWAY_CORS_ALLOWED_ORIGINS: ${KIWAY_CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+      SPRING_JPA_SHOW_SQL: ${SPRING_JPA_SHOW_SQL:-false}
     depends_on:
       - postgres
     networks:
